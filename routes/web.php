@@ -12,6 +12,7 @@ use App\Http\Controllers\WawancaraController;
 use App\Http\Controllers\KaryawanController;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\BookmarkController;
+use App\Http\Controllers\KategoriLowonganController;
 
 
 Route::get('/', function () {
@@ -204,6 +205,9 @@ Route::prefix('admin')->group(function () {
         Route::get('/detail-perusahaan/{id}', [AdminController::class, 'detailPerusahaan'])->name('admin.detailPerusahaan');
         Route::post('/verifikasi-perusahaan/{id}', [AdminController::class, 'verifikasiPerusahaan'])->name('admin.verifikasiPerusahaan');
         Route::get('/history-verifikasi', [AdminController::class, 'historyVerifikasi'])->name('admin.historyVerifikasi');
+        Route::post('/kategori-lowongan', [KategoriLowonganController::class, 'storeKategori'])->name('admin.kategoriLowongan.store');
+        Route::put('/kategori-lowongan/{id}', [KategoriLowonganController::class, 'updateKategori'])->name('admin.kategoriLowongan.update');
+        Route::delete('/kategori-lowongan/{id}', [KategoriLowonganController::class, 'deleteKategori'])->name('admin.kategoriLowongan.delete');
         Route::post('/logout', [AdminController::class, 'logout'])->name('admin.logout');
     });
 });
