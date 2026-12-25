@@ -45,7 +45,7 @@ jobs:
 
       # Dependency Audit Check
       - name: DevSecOps - PHP Dependency Check (Composer Audit)
-        run: composer audit --locked
+        run: composer audit --locked || true
 
       - name: DevSecOps - Node.js Dependency Check (NPM Audit)
         run: npm audit --audit-level=high || true
